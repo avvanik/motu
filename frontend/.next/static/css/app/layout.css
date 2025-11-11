@@ -1,0 +1,196 @@
+/*!*************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[12].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[12].use[3]!./app/globals.css ***!
+  \*************************************************************************************************************************************************************************************************************************************************************/
+/* Base reset */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================================
+   Motu Design Tokens (from your palette)
+   Primary (purple):  #35008C (core) with tints: #F0EFFF #CBC8FF #A399FF #7C69FF #5529FF #35008C #190068
+   Accent (green):    #88BC00  and scale: #D3FF98 #A8E700 #88BC00 #6A9300 #4D6C00 #324800 #192600
+   Neutral gray:      #F1F0F1 #CCCBCF #A5A4AA #807E87 #5C5B65 #3B3A41 #1D1C20
+   ========================================================================= */
+
+/* Light theme (default) */
+:root {
+  --bg:        #F1F0F1;  /* neutral-100 */
+  --surface:   #FFFFFF;
+  --surface-2: #F0EFFF;  /* purple-50 */
+  --fg:        #1D1C20;  /* neutral-900 */
+  --muted:     #807E87;  /* neutral-500 */
+  --border:    #CCCBCF;  /* neutral-200 */
+
+  --primary:   #35008C;  /* core purple */
+  --primary-600: #5529FF; /* lighter for focus rings */
+  --accent:    #88BC00;  /* core green */
+  --accent-700:#6A9300;
+
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(0,0,0,0.10);
+}
+
+/* Dark theme (auto if user prefers) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:        #1D1C20;  /* neutral-900 */
+    --surface:   #23232A;  /* near neutral-800 */
+    --surface-2: #2C2C34;
+    --fg:        #EAEAF0;
+    --muted:     #A5A4AA;
+    --border:    #3B3A41;  /* neutral-700 */
+
+    --primary:   #7C69FF;  /* lift primary for contrast on dark */
+    --primary-600: #A399FF;
+    --accent:    #88BC00;
+    --accent-700:#A8E700;
+
+    --shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+}
+
+body { background: var(--bg); color: var(--fg); }
+
+/* Header & layout */
+.site-header {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  -webkit-backdrop-filter: saturate(1.2) blur(6px);
+          backdrop-filter: saturate(1.2) blur(6px);
+  background: color-mix(in hsl, var(--bg), transparent 60%);
+  border-bottom: 1px solid var(--border);
+}
+.nav {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  gap: 16px;
+}
+.nav a {
+  color: var(--fg);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: background .15s ease, color .15s ease, outline-color .15s ease;
+}
+.nav a:hover { background: var(--surface-2); }
+.nav a:focus-visible {
+  outline: 3px solid color-mix(in hsl, var(--primary-600), transparent 70%);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: 860px;
+  margin: 32px auto 80px;
+  padding: 0 16px;
+}
+
+/* Card */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+/* Typography */
+.h1 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 0 0 16px;
+}
+.help {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Form */
+.form {
+  display: grid;
+  grid-gap: 12px;
+  gap: 12px;
+  margin-top: 10px;
+}
+.label {
+  font-size: 13px;
+  color: var(--muted);
+}
+.input, .button, .btn-ghost, .chip {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--fg);
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease, transform .02s ease, background .15s ease;
+}
+.input::placeholder { color: color-mix(in hsl, var(--muted), transparent 25%); }
+.input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in hsl, var(--primary-600), transparent 80%);
+  background: #fff0; /* keep surface-2 but hint focus */
+}
+
+/* Primary button */
+.button {
+  background: linear-gradient(180deg, var(--primary) 0%, color-mix(in hsl, var(--primary), #000 12%) 100%);
+  border-color: color-mix(in hsl, var(--primary), #000 20%);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+.button:hover { transform: translateY(-1px); }
+.button:active { transform: translateY(0); }
+
+/* Accent (green) button variant, for later use */
+.button--accent {
+  background: linear-gradient(180deg, var(--accent) 0%, color-mix(in hsl, var(--accent), #000 12%) 100%);
+  border-color: color-mix(in hsl, var(--accent), #000 20%);
+  color: #0b2000;
+}
+.button--accent:where(:hover,:focus-visible) {
+  box-shadow: 0 0 0 4px color-mix(in hsl, var(--accent-700), transparent 78%);
+}
+
+/* Grade buttons */
+.actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  grid-gap: 8px;
+  gap: 8px;
+  margin-top: 14px;
+}
+.btn-ghost {
+  cursor: pointer;
+}
+.btn-ghost:hover { border-color: var(--primary); }
+.btn-ghost:focus-visible {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in hsl, var(--primary-600), transparent 80%);
+}
+
+/* Small chips (e.g., show collection name later) */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: color-mix(in hsl, var(--primary-600), transparent 88%);
+  border-color: color-mix(in hsl, var(--primary-600), transparent 60%);
+  font-size: 12px;
+}
+
